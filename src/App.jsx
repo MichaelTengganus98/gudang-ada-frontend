@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import ProductManager from "./pages/ProductManager";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -50,9 +51,10 @@ function App() {
             )
           }
         />
+        <Route path="/internal/products" element={user ? <ProductManager user={user} /> : <Navigate to="/login" />} />
 
         {/* <Route path="/seller/products" element={user ? <SellerProductManager user={user} /> : <Navigate to="/login" />} />
-        <Route path="/internal/products" element={user ? <ProductManager user={user} /> : <Navigate to="/login" />} /> */}
+      */ }
       </Routes>
     </div>
   );
