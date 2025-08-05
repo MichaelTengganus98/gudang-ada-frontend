@@ -34,7 +34,7 @@ function App() {
         />
         <Route
           path="/login"
-          element={user ? <Navigate to="/dashboard" /> : <Login onLogin={handleLogin} />}
+          element={!user ? <Login onLogin={handleLogin} /> : <Navigate to="/dashboard" />}
         />
         <Route
           path="/register"
@@ -42,8 +42,17 @@ function App() {
         />
         <Route
           path="/dashboard"
-          element={user ? <Dashboard user={user} onLogout={handleLogout} /> : <Navigate to="/login" />}
+          element={
+            user ? (
+              <Dashboard user={user} onLogout={handleLogout} />
+            ) : (
+              <Navigate to="/login" />
+            )
+          }
         />
+
+        {/* <Route path="/seller/products" element={user ? <SellerProductManager user={user} /> : <Navigate to="/login" />} />
+        <Route path="/internal/products" element={user ? <ProductManager user={user} /> : <Navigate to="/login" />} /> */}
       </Routes>
     </div>
   );
