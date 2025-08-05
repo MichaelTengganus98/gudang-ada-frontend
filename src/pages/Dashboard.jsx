@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-const Dashboard = ({ user, onLogout }) => {
+const Dashboard = ({ user }) => {
     const navigate = useNavigate();
 
     const menuItems = {
@@ -29,12 +29,6 @@ const Dashboard = ({ user, onLogout }) => {
                 {(menuItems[user.role] || []).length === 0 && (
                     <p>No menu available for this role.</p>
                 )}
-                <button
-                    onClick={() => onLogout()}
-                    className="bg-gray-100 border border-gray-300 p-4 rounded hover:bg-gray-200 text-left"
-                >
-                    Logout
-                </button>
             </div>
         </div>
     );

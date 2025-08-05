@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import InputField from "../components/InputField";
 import axios from "axios";
 
-const Login = ({ onLogin }) => {
+const Login = ({onLogin}) => {
     const [form, setForm] = useState({
         user_id: "",
         password: "",
