@@ -10,6 +10,10 @@ const Dashboard = ({ user }) => {
         ],
         internal: [
             { label: "Product Manager", path: "/internal/products" }
+        ],
+        buyer: [
+            { label: "Product Browser", path: "/buyer/browseProducts" },
+            { label: "Order History (TBD)", path: "/buyer/orders" }
         ]
     };
 

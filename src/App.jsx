@@ -6,6 +6,8 @@ import Dashboard from "./pages/Dashboard";
 import ProductManager from "./pages/ProductManager";
 import SellerProductManager from "./pages/SellerProductManager"
 import Layout from "./components/overlay";
+import BrowseProducts from "./pages/BrowseProducts";
+import Cart from "./pages/Cart";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -48,7 +50,7 @@ function App() {
           element={user ? <Navigate to="/dashboard" /> : <Register />}
         />
 
-        <Route element={<Layout />}>
+        <Route element={user ? <Layout onLogout={handleLogout} user={user}/> : <Navigate to="/login" />}>
           <Route
             path="/dashboard"
             element={
@@ -59,11 +61,13 @@ function App() {
               )
             }
           />
-          <Route path="/internal/products" element={user ? <ProductManager user={user} /> : <Navigate to="/login" />} />
-          <Route path="/seller/products" element={user ? <SellerProductManager user={user} /> : <Navigate to="/login" />} />
+          <Route path="/internal/products" element={<ProductManager user={user} />} />
+          <Route path="/seller/products" element={<SellerProductManager user={user} />} />
+          <Route path="/buyer/browseProducts" element={<BrowseProducts user={user} />} />
+          <Route path="/buyer/cart" element={<Cart user={user} />} />
         </Route>
       </Routes>
-    </div>
+    </div >
   );
 }
 
