@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import InputField from "../components/InputField";
 import axios from "axios";
 
-const Login = () => {
+const Login = ({onLogin}) => {
     const [form, setForm] = useState({
         user_id: "",
         password: "",
@@ -30,21 +30,13 @@ const Login = () => {
             const user = await axios.get(`${import.meta.env.VITE_API_URL}/api/users/me`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
-            localStorage.setItem("user", JSON.stringify(user.data));
-
+            onLogin(user.data);
             navigate("/dashboard");
-
         } catch (err) {
             console.error(err);
             setError("Login failed. Check your credentials.");
         }
     };
-
-    useEffect(() => {
-        if (localStorage.getItem("token")) {
-            navigate("/dashboard");
-        }
-    }, []);
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100">
