@@ -1,15 +1,15 @@
 import { useState, useEffect } from "react";
 import authAxios from "../utils/authAxios";
+import { useCart } from "../context/CartContext";
 
 const Cart = () => {
+    const { fetchCartCount } = useCart();
     const [cartItems, setCartItems] = useState([]);
+
     const fetchCart = async () => {
         try {
             const res = await authAxios.get("/api/cart");
-            if (
-                res.data &&
-                Array.isArray(res.data.cart_products)
-            ) {
+            if (res.data && Array.isArray(res.data.cart_products)) {
                 setCartItems(res.data.cart_products);
             } else {
                 console.warn("Unexpected cart response format", res);
@@ -31,6 +31,28 @@ const Cart = () => {
         fetchCart();
     }, []);
 
+    const handleDelete = async (cartProductId) => {
+        try {
+            await authAxios.delete(`/api/cart/${cartProductId}`);
+
+            setCartItems((prev) => prev.filter((item) => item.id !== cartProductId));
+        } catch (err) {
+            console.error("Failed to delete cart product", err);
+        }
+    };
+
+    const handleCheckout = async () => {
+        try {
+            const res = await authAxios.post("/api/orders/checkout");
+            alert("Checkout successful!");
+            setCartItems([]);
+            fetchCartCount(); 
+        } catch (err) {
+            console.error("Checkout failed", err);
+            alert("Checkout failed. Please try again.");
+        }
+    };
+
     const total = cartItems.reduce(
         (sum, item) => sum + item.price * item.quantity,
         0
@@ -51,6 +73,7 @@ const Cart = () => {
                                 <th className="border px-4 py-2">Price</th>
                                 <th className="border px-4 py-2">Quantity</th>
                                 <th className="border px-4 py-2">Subtotal</th>
+                                <th className="border px-4 py-2">Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -67,13 +90,29 @@ const Cart = () => {
                                         <td className="border px-4 py-2">{item.price}</td>
                                         <td className="border px-4 py-2">{item.quantity}</td>
                                         <td className="border px-4 py-2">{item.price * item.quantity}</td>
+                                        <td className="border px-4 py-2">
+                                            <button
+                                                onClick={() => handleDelete(item.id)}
+                                                className="text-red-600 hover:underline"
+                                            >
+                                                Delete
+                                            </button>
+                                        </td>
                                     </tr>
                                 );
                             })}
                         </tbody>
                     </table>
 
-                    <div className="text-right font-bold">Total: {total}</div>
+                    <div className="flex justify-between items-center">
+                        <div className="text-right font-bold">Total: {total}</div>
+                        <button
+                            onClick={handleCheckout}
+                            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+                        >
+                            Checkout
+                        </button>
+                    </div>
                 </>
             )}
         </div>

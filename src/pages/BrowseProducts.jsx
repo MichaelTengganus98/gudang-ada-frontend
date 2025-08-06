@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import authAxios from "../utils/authAxios";
+import { useCart } from "../context/CartContext";
 
 const BrowseProducts = () => {
+  const { fetchCartCount } = useCart();
   const [products, setProducts] = useState([]);
   const [query, setQuery] = useState("");
   const [sellerFilter, setSellerFilter] = useState(null);
@@ -57,6 +59,7 @@ const BrowseProducts = () => {
         quantity,
       });
       alert("Added to cart");
+      fetchCartCount(); 
     } catch (err) {
       console.error("Failed to add to cart", err);
     }
