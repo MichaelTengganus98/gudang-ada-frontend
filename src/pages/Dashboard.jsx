@@ -6,10 +6,14 @@ const Dashboard = ({ user }) => {
     const menuItems = {
         seller: [
             { label: "Seller Product Manager", path: "/seller/products" },
-            { label: "Order History (TBD)", path: "/seller/orders" }
+            { label: "Order History", path: "/seller/orders" }
         ],
         internal: [
             { label: "Product Manager", path: "/internal/products" }
+        ],
+        buyer: [
+            { label: "Product Browser", path: "/buyer/browseProducts" },
+            { label: "Order History", path: "/buyer/orders" }
         ]
     };
 
